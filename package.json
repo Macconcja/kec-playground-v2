@@ -1,0 +1,22 @@
+{
+  "name": "kec-playground-v2",
+  "version": "2.0.0",
+  "description": "Interactive CodePen-style playground for Klarna Express Checkout using official KP Buttons API",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": ["klarna", "express-checkout", "kec", "playground", "kp-buttons"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "uuid": "^9.0.1"
+  }
+}

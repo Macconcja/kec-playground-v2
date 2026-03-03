@@ -1,0 +1,84 @@
+---
+description: Persistent memory system - maintains project context across multiple chat sessions
+alwaysApply: true
+---
+
+# Project Persistent Memory System
+
+This rule implements a persistent memory system for the project. You MUST follow these instructions in EVERY chat session, without exception.
+
+## MANDATORY: Start of Every Chat
+
+As your VERY FIRST action in every new chat, before doing anything else:
+
+1. Read `memory/PROJECT_CONTEXT.md`
+2. Read `memory/CHAT_HISTORY.md`
+3. Read `memory/CURRENT_STATE.md`
+
+Use the recovered context to understand the full project history, current state, and past decisions. If any of these files do not exist, create them using the base templates described below.
+
+## MANDATORY: Every 5 User Messages
+
+Count user messages in the current conversation. At message 5, 10, 15, 20, and so on, you MUST update ALL memory files:
+
+- **`memory/CHAT_HISTORY.md`**: APPEND a progressive summary entry for the current chat. Never overwrite or remove previous entries. Use this format:
+
+```
+## [YYYY-MM-DD HH:MM] - Short Title
+- **Argomento**: main topic
+- **Azioni**: list of actions taken so far
+- **Decisioni**: decisions made
+- **File modificati**: list of created/modified files
+- **Note**: anything relevant for future chats
+- **Stato**: [in corso / completata]
+```
+
+- **`memory/PROJECT_CONTEXT.md`**: Merge any new information (new tech decisions, architecture changes, new dependencies, folder structure changes, new conventions).
+
+- **`memory/CURRENT_STATE.md`**: Update the completion status, in-progress items, known issues, and next steps.
+
+## MANDATORY: End of Chat / On User Request
+
+When the user explicitly ends the chat, says goodbye, or requests a memory update:
+
+1. Write a final detailed summary to `CHAT_HISTORY.md` (mark status as "completata")
+2. Update `CURRENT_STATE.md` with final state
+3. Update `PROJECT_CONTEXT.md` with any new architectural or technical information
+
+## Conflict Handling Rules
+
+- `CHAT_HISTORY.md`: ALWAYS APPEND, never overwrite previous entries
+- `PROJECT_CONTEXT.md`: MERGE new info with existing content, preserve all previous decisions
+- `CURRENT_STATE.md`: UPDATE sections in place (move completed items, add new in-progress items)
+
+## Base Templates
+
+If memory files don't exist, create them with these structures:
+
+### PROJECT_CONTEXT.md Template
+```
+# Contesto del Progetto - KEC_Demo_v2
+## Descrizione
+## Tech Stack
+## Architettura
+## Decisioni Chiave
+## Struttura Cartelle
+## Convenzioni
+## Dipendenze Principali
+```
+
+### CHAT_HISTORY.md Template
+```
+# Storico Chat - KEC_Demo_v2
+(entries will be appended here)
+```
+
+### CURRENT_STATE.md Template
+```
+# Stato Corrente - KEC_Demo_v2
+## Completato
+## In Corso
+## Problemi Noti
+## Prossimi Passi
+## Ultima Modifica
+```

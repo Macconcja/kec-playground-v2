@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEC Playground v2 — Klarna Express Checkout</title>
+  <link rel="stylesheet" href="/css/playground.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div id="topbar">
+    <div class="topbar-left">
+      <span class="logo">KEC Playground</span>
+      <span class="badge">v2 — KP Buttons API</span>
+      <span class="env-badge" id="env-badge">playground</span>
+    </div>
+    <div class="tabs" id="flow-tabs">
+      <button class="tab active" data-flow="1step">1-Step Express</button>
+      <button class="tab" data-flow="2step-authorize">2-Step: Authorize</button>
+      <button class="tab" data-flow="2step-finalize">2-Step: Finalize</button>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" id="btn-run" title="Execute the code (Ctrl+Enter)">Run</button>
+      <button class="btn btn-secondary" id="btn-reset" title="Reset to template default">Reset</button>
+    </div>
+  </div>
+
+  <!-- Main split panes -->
+  <div id="main">
+    <div id="editor-pane">
+      <div class="pane-header">
+        <span class="pane-title">JavaScript</span>
+        <span class="pane-actions">
+          <span id="editor-hint" style="font-size:11px; color:var(--text-muted);">Edit & click Run (Ctrl+Enter)</span>
+        </span>
+      </div>
+      <div id="monaco-editor"></div>
+    </div>
+    <div class="resize-handle horizontal" id="resize-h"></div>
+    <div id="preview-pane">
+      <div class="pane-header">
+        <span class="pane-title">Preview</span>
+        <span id="preview-status"></span>
+      </div>
+      <div id="preview-content">
+        <div id="preview-target"></div>
+        <div id="preview-result"></div>
+        <div id="preview-placeholder">
+          <p>Click <strong>Run</strong> to render the Klarna button</p>
+          <p class="hint">The Klarna Payments library is already loaded on this page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Console panel -->
+  <div class="resize-handle vertical" id="resize-v"></div>
+  <div id="console-pane">
+    <div class="pane-header">
+      <span class="pane-title">Console</span>
+      <div class="pane-actions">
+        <select id="console-filter" class="btn-small">
+          <option value="all">All</option>
+          <option value="info">Info</option>
+          <option value="request">Requests</option>
+          <option value="response">Responses</option>
+          <option value="event">Events</option>
+          <option value="error">Errors</option>
+          <option value="webhook">Webhooks</option>
+        </select>
+        <button class="btn btn-small" id="btn-clear-console">Clear</button>
+      </div>
+    </div>
+    <div id="console-output"></div>
+  </div>
+
+  <!-- Klarna Payments JS library (loaded once, globally available as window.Klarna) -->
+  <script src="https://x.klarnacdn.net/kp/lib/v1/api.js" defer></script>
+
+  <!-- Monaco Editor from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+
+  <!-- App scripts -->
+  <script src="/js/console-panel.js"></script>
+  <script src="/js/templates/one-step.js"></script>
+  <script src="/js/templates/two-step-authorize.js"></script>
+  <script src="/js/templates/two-step-finalize.js"></script>
+  <script src="/js/playground.js"></script>
+</body>
+</html>

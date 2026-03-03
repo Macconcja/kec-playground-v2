@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEC Callback — Klarna Response</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 40px;
+      min-height: 100vh;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 28px; margin-bottom: 8px; color: #ffa8cd; }
+    .subtitle { color: #6c7086; margin-bottom: 32px; font-size: 14px; }
+    .card {
+      background: #252537;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #313244;
+    }
+    .card h2 {
+      font-size: 16px;
+      color: #89b4fa;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .param-row {
+      display: flex;
+      padding: 10px 0;
+      border-bottom: 1px solid #31324480;
+    }
+    .param-row:last-child { border-bottom: none; }
+    .param-key {
+      flex: 0 0 280px;
+      font-weight: 600;
+      color: #cba6f7;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      word-break: break-all;
+    }
+    .param-value {
+      flex: 1;
+      color: #a6e3a1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      word-break: break-all;
+    }
+    .param-value.error { color: #f38ba8; }
+    .param-value.token { color: #fab387; font-weight: 600; }
+    pre {
+      background: #1e1e2e;
+      border: 1px solid #313244;
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #cdd6f4;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .status-success { background: #a6e3a133; color: #a6e3a1; }
+    .status-error { background: #f38ba833; color: #f38ba8; }
+    .status-unknown { background: #fab38733; color: #fab387; }
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #89b4fa;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .empty-state { text-align: center; padding: 60px 20px; color: #6c7086; }
+    .empty-state h2 { color: #6c7086; font-size: 20px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Klarna Checkout Callback</h1>
+    <p class="subtitle">This page shows all data returned by Klarna after the checkout flow.</p>
+    <div id="content"></div>
+    <a class="back-link" href="/">&larr; Back to KEC Playground</a>
+  </div>
+
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    var hash = new URLSearchParams(window.location.hash.replace('#', ''));
+    var content = document.getElementById('content');
+
+    var allParams = {};
+    for (var entry of params.entries()) allParams[entry[0]] = entry[1];
+    for (var entry of hash.entries()) allParams[entry[0]] = entry[1];
+
+    if (Object.keys(allParams).length === 0) {
+      content.innerHTML =
+        '<div class="empty-state">' +
+        '<h2>No callback data received</h2>' +
+        '<p>This page is the Klarna returnUrl callback endpoint.<br>' +
+        'Start a payment from the playground and complete the Klarna flow to see data here.</p>' +
+        '</div>';
+    } else {
+      var status = allParams.status || allParams.state || allParams.error_code || 'unknown';
+      var isError = !!allParams.error_code || status === 'error';
+      var isSuccess = status === 'complete' || status === 'COMPLETED' || !!allParams.authorization_token;
+
+      var badgeClass = 'status-unknown';
+      if (isSuccess) badgeClass = 'status-success';
+      if (isError) badgeClass = 'status-error';
+
+      var html =
+        '<div class="card">' +
+        '<h2>Status <span class="status-badge ' + badgeClass + '">' + status + '</span></h2>' +
+        '<div class="param-row">' +
+        '<div class="param-key">Full callback URL</div>' +
+        '<div class="param-value">' + window.location.href + '</div>' +
+        '</div></div>' +
+        '<div class="card"><h2>All Returned Parameters</h2>';
+
+      var tokenKeys = ['authorization_token', 'client_token', 'session_id'];
+
+      for (var key of Object.keys(allParams)) {
+        var value = allParams[key];
+        var isToken = tokenKeys.indexOf(key) !== -1;
+        var valueClass = isError && key.indexOf('error') !== -1 ? 'param-value error' :
+                         isToken ? 'param-value token' : 'param-value';
+        html +=
+          '<div class="param-row">' +
+          '<div class="param-key">' + key + '</div>' +
+          '<div class="' + valueClass + '">' + value + '</div>' +
+          '</div>';
+      }
+
+      html += '</div><div class="card"><h2>Raw JSON</h2>' +
+        '<pre>' + JSON.stringify(allParams, null, 2) + '</pre></div>';
+
+      content.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
